@@ -89,14 +89,14 @@
    			;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; VHDL proj def functions ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (defun bjf/cleanup-name (name)
-  (replace-regexp-in-string "\s+" "_" (string-trim name)))
+  (replace-regexp-in-string "\s+\\|\\." "_" (string-trim name)))
 
 (defun setq--vhdl-proj-def (project-folder &optional toml-file custom-proj-name)
   "Get full definition of vhdl files in a project. If file-or dir is not under version control,
    					   then treat the path as the project folder. Custom toml path should be an absolute path"
   (let ((project-folder (file-name-as-directory (expand-file-name project-folder))))
     (setq vhdl~proj-def
-   	  ;; project name, no whitespace allowed
+   	  ;; project name, no whitespace and '.' allowed
    	  (list
    	   (bjf/cleanup-name (or custom-proj-name
    				 (file-name-nondirectory
